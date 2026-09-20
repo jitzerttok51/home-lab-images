@@ -1,0 +1,20 @@
+keys:
+  - &nprodanov age1zpwfwk3g7u73cy3769hmteyhsn4ahdzyz6pnw29apsnaahz7je3qxzd6gm
+  - &installer age1v0w8y0au8hls2ntxu0nzk9sqaeu6vlsvmlwnmfvwvx6dulahm92q66g9cm
+  - &nginx-machine age1zd4lxurweesnlg30kj66tvprst65x85enzusl4rjkzcu2xm399nqm4j3v7
+  - &nginx-user age1q29w2rutezvflutp3246way3pej2grpn4n95qurtld80fc4lw3dsdasfac
+  - &cf-machine age1vrnmc3jp5gg7fguel9s266nmlt5tv0njqnrjuzf2glq3xtx2x46q6g02yr
+  - &cf-user age1hdgzsaaf33vr2p06fpuwz8032dquu8wqregu53kydmg3cgafvsmqrhmau6
+
+creation_rules:
+  - path_regex: secrets.yml$
+    key_groups:
+      - age:
+          - *nprodanov
+          - *installer
+          - *nginx-machine
+          - *nginx-user
+          - *cf-machine
+          - *cf-user
+
+
