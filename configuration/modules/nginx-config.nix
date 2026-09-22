@@ -43,6 +43,25 @@
       };
     };
 
+    virtualHosts."navidrome.prodanov-home.eu" = {
+
+      useACMEHost = "prodanov-home.eu";
+      addSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://192.168.0.112:4533/";
+        proxyWebsockets = true;
+        extraConfig = ''
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+
+          proxy_max_temp_file_size 0;
+        '';
+      };
+    };
+
     # Unifi DNS A record for this
     virtualHosts."prodanov-home.eu" = {
 

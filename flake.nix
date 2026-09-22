@@ -45,11 +45,19 @@
           ./configuration/cloudflare-tunnel.nix
         ] ++ commonModules ++ proxmoxModules;
       };
+      navidrome-proxmox-lxc = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { } // commonSpecialArgs;
+        modules = [
+          ./configuration/navidrome.nix
+        ] ++ commonModules ++ proxmoxModules;
+      };
     };
 
     packages.x86_64-linux = {
       nginx-proxmox-lxc = self.nixosConfigurations.nginx-proxmox-lxc.config.system.build.images.proxmox-lxc;
       cloudflare-tunnel-proxmox-lxc = self.nixosConfigurations.cloudflare-tunnel-proxmox-lxc.config.system.build.images.proxmox-lxc;
+      navidrome-proxmox-lxc = self.nixosConfigurations.navidrome-proxmox-lxc.config.system.build.images.proxmox-lxc;
     };
   };
 }
