@@ -3,6 +3,7 @@
   imports = [
     ./modules/base-configuration.nix
     ./modules/navidrome-config.nix
+    ./modules/deluge-config.nix
   ];
 
   home-manager = {

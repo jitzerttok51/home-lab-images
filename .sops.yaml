@@ -5,6 +5,8 @@ keys:
   - &nginx-user age1q29w2rutezvflutp3246way3pej2grpn4n95qurtld80fc4lw3dsdasfac
   - &cf-machine age1vrnmc3jp5gg7fguel9s266nmlt5tv0njqnrjuzf2glq3xtx2x46q6g02yr
   - &cf-user age1hdgzsaaf33vr2p06fpuwz8032dquu8wqregu53kydmg3cgafvsmqrhmau6
+  - &navidrome age1fkzrsryeq0rgpm0kqt4r46xuznuqq05t0qwwyzrt5wy0vmtdsgvsfzmued
+  - &navidrome-user age1nmmgn4kyjssn0ujm3us38ua9e2553yxmg4cw2w53wljhlup3cucqde2wgv
 
 creation_rules:
   - path_regex: secrets.yml$
@@ -16,5 +18,7 @@ creation_rules:
           - *nginx-user
           - *cf-machine
           - *cf-user
+          - *navidrome
+          - *navidrome-user
 
 
