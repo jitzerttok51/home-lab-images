@@ -120,7 +120,7 @@
     };
 
     # Unifi DNS A record for this
-    virtualHosts."prodanov-home.eu" = {
+    virtualHosts."nginx.prodanov-home.eu" = {
 
       useACMEHost = "prodanov-home.eu";
       addSSL = true;
@@ -136,16 +136,19 @@
     allowedUDPPorts = [ 53 ];
   };
 
-  services.dnsmasq = {
+  services.dnsmasq = let 
+    names = builtins.filter (name: name != "_")
+          (builtins.attrNames config.services.nginx.virtualHosts);
+    in {
     enable = true;
     resolveLocalQueries = false;
     settings = {
       listen-address = "192.168.0.157";
       bind-interfaces = true;
       no-resolv = true;
-      host-record = map (name: "${name},192.168.0.157")
-        (builtins.filter (name: name != "_")
-          (builtins.attrNames config.services.nginx.virtualHosts));
+      server = [ "8.8.8.8" ];
+      local = map (name: "/${name}/") names;
+      host-record = map (name: "${name},192.168.0.157") names;
     };
   };
 }
