@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
 
   services.nginx = {
 
@@ -81,6 +81,25 @@
       };
     };
 
+    virtualHosts."storage.prodanov-home.eu" = {
+
+      useACMEHost = "prodanov-home.eu";
+      addSSL = true;
+
+      locations."/" = {
+        proxyPass = "http://192.168.0.235:9999/";
+        proxyWebsockets = true;
+        extraConfig = ''
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $scheme;
+
+          proxy_max_temp_file_size 0;
+        '';
+      };
+    };
+
     # Unifi DNS A record for this
     virtualHosts."prodanov-home.eu" = {
 
@@ -93,5 +112,21 @@
     };
   };
 
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall = {
+    allowedTCPPorts = [ 80 443 53 ];
+    allowedUDPPorts = [ 53 ];
+  };
+
+  services.dnsmasq = {
+    enable = true;
+    resolveLocalQueries = false;
+    settings = {
+      listen-address = "192.168.0.157";
+      bind-interfaces = true;
+      no-resolv = true;
+      host-record = map (name: "${name},192.168.0.157")
+        (builtins.filter (name: name != "_")
+          (builtins.attrNames config.services.nginx.virtualHosts));
+    };
+  };
 }

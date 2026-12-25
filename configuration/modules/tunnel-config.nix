@@ -16,6 +16,7 @@
         default = "http_status:404";
         ingress = {
           "home-assistant.prodanov-home.eu" = "https://home-assistant.prodanov-home.eu";
+          "jellyfin.prodanov-home.eu" = "https://jellyfin.prodanov-home.eu";
           "prodanov-home.eu" = "https://prodanov-home.eu";
         };
       };
